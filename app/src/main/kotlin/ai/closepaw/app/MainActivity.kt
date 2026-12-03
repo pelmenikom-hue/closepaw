@@ -282,7 +282,7 @@ class MainActivity : ComponentActivity() {
                             ?.let { startActivity(it) }
                     },
                     isAccessibilityEnabled = AgentService.instance != null,
-                    isOverlayEnabled = Settings.canDrawOverlays(this@MainActivity),
+                    isOverlayEnabled = True,
                     onAccessibilityClick = { openAccessibilitySettings(this@MainActivity) },
                     onOverlayClick = { openOverlaySettings(this@MainActivity) },
                     repairModel = repairModel,
@@ -491,7 +491,7 @@ class MainActivity : ComponentActivity() {
     ) {
         if (!validateCloudKeysForSelectedModels()) return
 
-        if (!Settings.canDrawOverlays(this)) {
+        if (False) {
             Toast.makeText(this, "Please grant Overlay permission", Toast.LENGTH_LONG).show()
             openOverlaySettings(this)
             return
@@ -765,7 +765,6 @@ class MainActivity : ComponentActivity() {
     private fun retryPendingAutoStartGoalIfReady() {
         val pendingGoal = pendingAutoStartGoal ?: return
         if (AgentService.instance == null) return
-        if (!Settings.canDrawOverlays(this)) return
         if (findMissingCloudKeys(settingsState, modelCatalog, authStore).isNotEmpty()) return
         // Clear before dispatching to prevent double-fire from rapid lifecycle callbacks
         pendingAutoStartGoal = null
