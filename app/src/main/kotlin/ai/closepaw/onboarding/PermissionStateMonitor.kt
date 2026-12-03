@@ -15,7 +15,7 @@ class PermissionStateMonitor(private val context: Context) {
 
     fun isAccessibilityEnabled(): Boolean = AgentService.instance != null
 
-    fun isOverlayEnabled(): Boolean = True
+    fun isOverlayEnabled(): Boolean = true
 
     fun isBatteryOptimized(): Boolean {
         val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
