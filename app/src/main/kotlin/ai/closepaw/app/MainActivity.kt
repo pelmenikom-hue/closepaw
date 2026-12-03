@@ -282,7 +282,7 @@ class MainActivity : ComponentActivity() {
                             ?.let { startActivity(it) }
                     },
                     isAccessibilityEnabled = AgentService.instance != null,
-                    isOverlayEnabled = True,
+                    isOverlayEnabled = true,
                     onAccessibilityClick = { openAccessibilitySettings(this@MainActivity) },
                     onOverlayClick = { openOverlaySettings(this@MainActivity) },
                     repairModel = repairModel,
@@ -491,7 +491,7 @@ class MainActivity : ComponentActivity() {
     ) {
         if (!validateCloudKeysForSelectedModels()) return
 
-        if (False) {
+        if (false) {
             Toast.makeText(this, "Please grant Overlay permission", Toast.LENGTH_LONG).show()
             openOverlaySettings(this)
             return
